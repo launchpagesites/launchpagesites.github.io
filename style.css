@@ -172,3 +172,37 @@ footer .sister a{color:var(--text)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* PACKAGES */
+.price .kind{color:var(--muted);font-size:.9rem;margin-top:-2px}
+.price .amount{display:flex;align-items:baseline;gap:10px}
+.price .deal{display:none}
+body.offer .price .full{font-size:1.3rem;color:var(--muted);text-decoration:line-through;font-weight:600}
+body.offer .price .deal{display:inline}
+.price ul.feat{gap:8px}
+.price ul.feat li::before{content:none}
+.price ul.feat li{display:flex;align-items:center;gap:10px}
+.price ul.feat li.no{color:#5b6b85}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:#2a3651}
+li.yes .dot{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.6)}
+.pnote{color:var(--muted);font-size:.85rem;margin:-10px 0 16px}
+.launch{max-width:1000px;margin:0 auto 34px;text-align:center;background:linear-gradient(90deg,rgba(255,122,26,.22),rgba(255,210,63,.12));border:1px solid var(--orange);border-radius:14px;padding:12px 18px;font-weight:500}
+.launch b{color:var(--yellow);margin-right:6px}
+.spots-left{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;font-size:.85rem}
+
+/* LINKTREE VS */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+.vs > div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.vs .us{border:2px solid var(--orange)}
+.vs h3{margin-bottom:12px}
+.vs ul{list-style:none;display:grid;gap:8px;color:var(--muted)}
+.vs li{display:flex;gap:10px;align-items:center}
+@media(max-width:700px){.vs{grid-template-columns:1fr}}
+
+/* PREVIEW SAFE */
+.safe{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.safe div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.safe b{display:block;margin-bottom:4px}
+.safe p{color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.safe{grid-template-columns:1fr}}
+.vs li.no .dot{background:var(--red)}
