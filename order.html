@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order – LaunchPage Studio</title>
+<meta name="description" content="Order a website from LaunchPage Studio. No payment now, you see a live preview first.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://launchpagesites.github.io/order.html">
+<meta property="og:title" content="LaunchPage Studio – Websites for creators">
+<meta property="og:description" content="Link pages, server pages and game pages for YouTubers, streamers and indie devs. From 15€. Preview before you pay.">
+<meta property="og:image" content="https://launchpagesites.github.io/images/web-skyforge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="LaunchPage Studio logo"><span>Launch<span class="o">Page</span></span><small>STUDIO</small></a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="examples.html">Examples</a></li>
+      <li><a href="prices.html">Prices</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a class="cta" href="order.html" aria-current="page">Get a website</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-top"><div class="wrap"><h2>Get a <span class="o">website</span></h2><p class="sub">No payment now. I'll reply within 24 hours.</p></div></div>
+<section>
+  <div class="wrap">
+    <div class="order">
+      <div class="thanks" id="thanks" role="status"></div>
+      <form id="webForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="41405642-4798-4c95-9ab1-44b329ca6ae9">
+        <input type="hidden" name="subject" value="New LaunchPage website request!">
+        <input type="hidden" name="from_name" value="LaunchPage Studio website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field"><label for="w-name">Name, channel or project name</label>
+          <input id="w-name" name="Name" required></div>
+        <div class="field"><label for="w-contact">Your email or Discord username <small>(so I can reply)</small></label>
+          <input id="w-contact" name="Contact" required></div>
+        <div class="field"><label for="w-country">Country / region <small>(for payment options)</small></label>
+          <input id="w-country" name="Country" placeholder="e.g. United Kingdom" required></div>
+        <div class="field"><label>What kind of website?</label>
+          <div class="pick">
+            <label><input type="radio" name="Website type" value="Link page" required> 🔗 Link page 15€</label>
+            <label><input type="radio" name="Website type" value="Server or game page"> 🏝️ Server or game page 35€</label>
+            <label><input type="radio" name="Website type" value="Full website"> 🌐 Full website 80€</label>
+            <label><input type="radio" name="Website type" value="Just a question"> 💬 Just a question</label>
+          </div></div>
+        <div class="field"><label for="w-about">What is it for? <small>(your channel, server or game, and what the site should have)</small></label>
+          <textarea id="w-about" name="About" required></textarea></div>
+        <div class="field"><label for="w-links">Your links <small>(YouTube, Twitch, Discord, Steam…)</small></label>
+          <textarea id="w-links" name="Links" style="min-height:80px"></textarea></div>
+        <div class="field"><label for="w-style">Colors and style <small>(optional, or "match my channel")</small></label>
+          <input id="w-style" name="Style"></div>
+        <div class="field"><label for="w-domain">Own address (like yourname.com)?</label>
+          <select id="w-domain" name="Domain">
+            <option>No, a free address is fine</option>
+            <option>I already have one</option>
+            <option>I want one, please help</option>
+          </select></div>
+        <label class="check"><input type="checkbox" name="Terms" value="Agreed" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a></span></label>
+        <button class="btn main" type="submit" id="sendBtn">Send request</button>
+        <p class="note">You see a live preview before paying. Payment by bank transfer (SEPA) from the EU/EEA or the UK.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="examples.html">Examples</a>
+    <a href="prices.html">Prices</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="terms.html">Terms</a>
+    <a href="order.html">Order</a>
+  </div>
+  © <span id="yr"></span> LaunchPage Studio
+  <div class="sister">Need YouTube thumbnails too? <a href="https://thethumbnaildesigneryt.github.io/" target="_blank" rel="noopener">Thumbnail Designer →</a></div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
