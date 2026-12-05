@@ -1,5 +1,5 @@
 // LAUNCH OFFER: change this number when a spot is taken. 0 = offer off, normal prices.
-const SPOTS_LEFT=3;
+const SPOTS_LEFT=5;
 if(SPOTS_LEFT>0){document.body.classList.add('offer');document.querySelectorAll('.spots').forEach(e=>e.textContent=SPOTS_LEFT);document.querySelectorAll('.launch').forEach(e=>e.hidden=false);}
 document.getElementById('yr').textContent=new Date().getFullYear();
 // Mobile menu
