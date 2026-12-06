@@ -66,7 +66,8 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px;text-a
 .sub{text-align:center;color:var(--muted);margin:10px auto 40px;max-width:600px}
 
 /* EXAMPLES */
-.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1100px){.ex-grid{grid-template-columns:repeat(2,1fr)}}
 .ex{display:block;text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s}
 .ex:hover{transform:translateY(-6px);border-color:var(--orange)}
 .ex img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -91,7 +92,7 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px;text-a
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
 .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;position:relative;transition:transform .2s,border-color .2s}
 .price:hover{transform:translateY(-5px);border-color:rgba(255,122,26,.6)}
-.price.best{border:2px solid var(--orange);box-shadow:0 0 50px rgba(255,122,26,.18)}
+.price.best{border:2px solid var(--orange);padding:29px 25px;box-shadow:0 0 50px rgba(255,122,26,.18)}
 .price .tag{position:absolute;top:-13px;left:26px;background:var(--orange);color:#1a0d00;font-weight:800;font-size:.75rem;padding:4px 12px;border-radius:999px;letter-spacing:1px}
 .price .ico{font-size:1.8rem}
 .price h3{font-size:1.15rem;margin-top:6px}
@@ -181,7 +182,7 @@ footer .sister a{color:var(--text)}
 .price .deal{display:none}
 body.offer .price .full{font-size:1.3rem;color:var(--muted);text-decoration:line-through;font-weight:600}
 body.offer .price .deal{display:inline}
-.price ul.feat{gap:8px}
+.price ul.feat{gap:8px;align-content:start;grid-auto-rows:min-content}
 .price ul.feat li::before{content:none}
 .price ul.feat li{display:flex;align-items:center;gap:10px}
 .price ul.feat li.no{color:#5b6b85}

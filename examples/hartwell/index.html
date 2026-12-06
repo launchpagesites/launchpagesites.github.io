@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hartwell &amp; Sons Builders – Extensions, roofing &amp; renovations (demo site)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#14283f;--navy2:#1d3756;--amber:#e8a33d;--amber2:#f3b85a;--ink:#1b2430;--muted:#5d6b7c;--line:#e3e8ee;--bg:#f6f4ef;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--white)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1}
+  .eyebrow{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+
+  /* top bar + header */
+  .topbar{background:var(--navy);color:#c9d6e5;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar b{color:#fff}
+  header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo svg{width:40px;height:40px}
+  .logo span{font-family:'DM Serif Display',serif;font-size:1.45rem;color:var(--navy);line-height:1}
+  .logo small{display:block;font-family:'Manrope';font-size:.66rem;letter-spacing:2.5px;color:var(--muted);font-weight:700;margin-top:3px}
+  header.site nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:.95rem}
+  header.site nav a{text-decoration:none;color:var(--ink)}
+  header.site nav a:hover{color:var(--amber)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:10px;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:800}
+  .btn.amber{background:var(--amber);color:#2b1a00}
+  .btn.amber:hover{background:var(--amber2)}
+  .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn.ghost:hover{border-color:#fff}
+  .btn.navy{background:var(--navy);color:#fff}
+  header.site nav .btn{padding:10px 18px}
+  .menu{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--navy)}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 60%,#2b4a6e 100%);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,3.8rem)}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{color:#c9d6e5;font-size:1.12rem;margin:18px 0 28px;max-width:520px}
+  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .stars{margin-top:26px;display:flex;align-items:center;gap:10px;color:#c9d6e5;font-size:.92rem}
+  .stars b{color:var(--amber);letter-spacing:2px;font-size:1.05rem}
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+  .badge{position:absolute;left:-10px;bottom:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:0 14px 30px rgba(0,0,0,.25);font-size:.85rem;display:flex;gap:10px;align-items:center}
+  .badge strong{font-family:'DM Serif Display';font-size:1.8rem;color:var(--navy);font-weight:400;line-height:1}
+
+  /* trust strip */
+  .trust{background:var(--bg);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;padding-bottom:22px}
+  .trust div{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.95rem}
+  .trust i{width:40px;height:40px;flex:none;border-radius:10px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+  .trust small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+
+  section{padding:80px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 44px}
+  .head h2{font-size:clamp(2rem,4vw,2.7rem);color:var(--navy)}
+  .head p{color:var(--muted);margin-top:10px}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--white);transition:transform .2s,box-shadow .2s,border-color .2s}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,40,63,.1);border-color:var(--amber)}
+  .svc svg{width:44px;height:44px}
+  .svc h3{font-size:1.12rem;margin:12px 0 6px;color:var(--navy)}
+  .svc p{color:var(--muted);font-size:.94rem}
+
+  /* projects */
+  .projects{background:var(--bg)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+  .proj svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+  .proj div{padding:14px 18px}
+  .proj b{display:block;color:var(--navy)}
+  .proj span{color:var(--muted);font-size:.88rem}
+  .tagline{display:inline-block;background:#fdf1dc;color:#8a5a0e;font-weight:700;font-size:.72rem;padding:2px 8px;border-radius:999px;margin-bottom:4px;letter-spacing:.5px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+  .step{position:relative;padding:28px 24px;border-radius:16px;border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:36px;height:36px;border-radius:50%;background:var(--amber);color:#2b1a00;font-weight:800;display:grid;place-items:center}
+  .step h3{color:var(--navy);margin:6px 0}
+  .step p{color:var(--muted);font-size:.94rem}
+
+  /* reviews */
+  .reviews{background:var(--navy);color:#fff}
+  .reviews .head h2{color:#fff}
+  .reviews .head p{color:#b8c7d8}
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px}
+  .rev .s{color:var(--amber);letter-spacing:3px}
+  .rev p{margin:10px 0 14px;color:#dce6f1}
+  .rev small{color:#9fb3c9}
+
+  /* area + contact */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+  .contact h2{font-size:clamp(2rem,4vw,2.6rem);color:var(--navy)}
+  .contact .lead{color:var(--muted);margin:10px 0 22px}
+  .info{display:grid;gap:14px;margin-bottom:24px}
+  .info div{display:flex;gap:12px;align-items:flex-start}
+  .info i{font-style:normal;width:40px;height:40px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center}
+  .info small{display:block;color:var(--muted);font-size:.8rem}
+  .areas{display:flex;flex-wrap:wrap;gap:8px}
+  .areas span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+  form{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 40px rgba(20,40,63,.08)}
+  form h3{font-size:1.25rem;color:var(--navy);margin-bottom:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-weight:700;font-size:.85rem;margin-bottom:12px}
+  input,select,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:500;padding:12px 14px;border:1px solid #cfd8e3;border-radius:10px;background:#fbfcfd;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{width:100%;margin-top:4px}
+  .sent{display:none;margin-top:12px;background:#e9f7ef;color:#1d6b3c;border-radius:10px;padding:12px;font-weight:600;font-size:.9rem}
+
+  footer{background:#0e1d2e;color:#93a6bb;font-size:.88rem;padding:34px 0 100px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:#fff}
+
+  .callbar{display:none}
+  .demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#111;font:600 .85rem system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:nowrap;z-index:30}
+  .demo a{color:#b8730f}
+
+  @media(max-width:900px){
+    .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+    .hero-art{max-width:480px}
+    .services,.gallery,.revs{grid-template-columns:1fr 1fr}
+    .trust .wrap{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr;gap:30px}
+  }
+  @media(max-width:720px){
+    .topbar .hide-sm{display:none}
+    header.site nav{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);padding:8px 22px 16px}
+    header.site nav.open{display:flex}
+    header.site nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+    header.site nav .btn{margin-top:10px;border-bottom:0}
+    .menu{display:block}
+    .services,.gallery,.revs,.row{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero .wrap{padding-top:44px;padding-bottom:50px}
+    .badge{left:8px}
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--navy);padding:10px 12px;gap:10px}
+    .callbar a{flex:1;padding:12px}
+    .demo{bottom:78px;font-size:.75rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Family builders in East Lancashire since 1998</span>
+    <span class="hide-sm">Mon–Fri 8am–5pm · Call <b>01632 960 418</b></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14283f"/><path d="M8 21 20 10l12 11" fill="none" stroke="#e8a33d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v12h16V19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="17.5" y="24" width="5" height="7" fill="#e8a33d"/></svg>
+      <span>Hartwell &amp; Sons<small>BUILDERS · EST. 1998</small></span>
+    </a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a class="btn amber" href="#contact">Free quote</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Extensions · Roofing · Renovations</span>
+      <h1>Quality building work, <em>done right first time.</em></h1>
+      <p>We're a family-run building company with over 25 years of experience. From a new kitchen extension to a full re-roof, we handle the whole job – on time and on budget.</p>
+      <div class="btns">
+        <a class="btn amber" href="#contact">Get a free quote</a>
+        <a class="btn ghost" href="tel:01632960418">📞 01632 960 418</a>
+      </div>
+      <div class="stars"><b>★★★★★</b> 4.9 from 120+ local customers</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 400">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3e6"/><stop offset="1" stop-color="#e7f0f8"/></linearGradient>
+          <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a62"/><stop offset="1" stop-color="#ad6f4b"/></linearGradient>
+        </defs>
+        <rect width="520" height="400" rx="22" fill="url(#sky)"/>
+        <circle cx="430" cy="78" r="34" fill="#ffe3a3"/>
+        <rect x="0" y="330" width="520" height="70" rx="0" fill="#7fae6a"/>
+        <rect x="0" y="384" width="520" height="16" fill="#6a9757"/>
+        <!-- main house -->
+        <rect x="70" y="170" width="230" height="165" fill="url(#brick)"/>
+        <path d="M52 178 185 78l133 100z" fill="#3b4a5c"/>
+        <rect x="230" y="96" width="26" height="54" fill="#8a5a3e"/>
+        <rect x="98" y="205" width="52" height="46" rx="3" fill="#dfeefb" stroke="#fff" stroke-width="5"/>
+        <rect x="220" y="205" width="52" height="46" rx="3" fill="#dfeefb" stroke="#fff" stroke-width="5"/>
+        <rect x="160" y="258" width="50" height="77" rx="3" fill="#14283f"/>
+        <circle cx="200" cy="298" r="3" fill="#e8a33d"/>
+        <!-- extension -->
+        <rect x="300" y="228" width="150" height="107" fill="#efe9df"/>
+        <rect x="294" y="218" width="162" height="14" fill="#3b4a5c"/>
+        <rect x="318" y="248" width="114" height="70" rx="3" fill="#bcd8ef" stroke="#fff" stroke-width="5"/>
+        <line x1="356" y1="248" x2="356" y2="318" stroke="#fff" stroke-width="4"/>
+        <line x1="394" y1="248" x2="394" y2="318" stroke="#fff" stroke-width="4"/>
+        <!-- scaffold hint -->
+        <g stroke="#e8a33d" stroke-width="5" stroke-linecap="round">
+          <line x1="466" y1="200" x2="466" y2="335"/><line x1="500" y1="200" x2="500" y2="335"/>
+          <line x1="462" y1="230" x2="504" y2="230"/><line x1="462" y1="285" x2="504" y2="285"/>
+        </g>
+        <!-- path + shrubs -->
+        <path d="M168 335 150 400h70l-18-65z" fill="#d9cfbf"/>
+        <circle cx="70" cy="330" r="22" fill="#5f8f4d"/><circle cx="100" cy="336" r="16" fill="#6a9b57"/>
+        <circle cx="300" cy="334" r="18" fill="#5f8f4d"/>
+      </svg>
+      <div class="badge"><strong>25+</strong><span>years building<br>in Lancashire</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div><i>🛡️</i><span>Fully insured<small>£5m public liability</small></span></div>
+    <div><i>📝</i><span>Free written quotes<small>No hidden extras</small></span></div>
+    <div><i>🧹</i><span>Tidy sites<small>We clean up every day</small></span></div>
+    <div><i>✅</i><span>10-year guarantee<small>On all structural work</small></span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What we do</span>
+      <h2>Our services</h2>
+      <p>One team for the whole project, so you don't have to manage five different trades.</p>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><path d="M9 23 19 14l10 9" fill="none" stroke="#14283f" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 21v12h14V21M26 26h8v7h-8" fill="none" stroke="#14283f" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        <h3>House extensions</h3>
+        <p>Single and double-storey extensions, from plans and building regs to the final coat of paint.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><path d="M8 26 22 13l14 13" fill="none" stroke="#14283f" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 22h18M16 18h12" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h3>Roofing &amp; repairs</h3>
+        <p>New roofs, re-slating, flat roofs, chimneys and leak repairs – with free roof checks.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><rect x="11" y="13" width="22" height="20" rx="2" fill="none" stroke="#14283f" stroke-width="2.6"/><path d="M11 21h22M18 13v8" stroke="#14283f" stroke-width="2.6"/><circle cx="26" cy="17" r="1.8" fill="#e8a33d"/></svg>
+        <h3>Kitchens &amp; bathrooms</h3>
+        <p>Full refits including plumbing, electrics, tiling and plastering, finished to a high standard.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><path d="M12 32V18l10-6 10 6v14" fill="none" stroke="#14283f" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 32v-8h10v8" fill="none" stroke="#e8a33d" stroke-width="2.6"/></svg>
+        <h3>Loft conversions</h3>
+        <p>Turn unused loft space into a bedroom, office or ensuite with dormer or Velux designs.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><path d="M10 30h24M13 30V20h18v10" fill="none" stroke="#14283f" stroke-width="2.6"/><path d="M13 25h18M19 20v5M25 25v5" stroke="#e8a33d" stroke-width="2.2"/></svg>
+        <h3>Brickwork &amp; walls</h3>
+        <p>Garden walls, repointing, stonework and new brickwork that matches your existing home.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#fdf1dc"/><path d="M14 30l12-12M22 14l8 8" stroke="#14283f" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="30" r="3" fill="#e8a33d"/></svg>
+        <h3>Repairs &amp; maintenance</h3>
+        <p>Smaller jobs too: damp problems, cracked render, guttering, fascias and soffits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Recent work</span>
+      <h2>Projects we're proud of</h2>
+      <p>A few of the jobs we've finished for families around Lancashire this year.</p>
+    </div>
+    <div class="gallery">
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#cfe2f2"/><rect y="230" width="400" height="70" fill="#8db577"/><rect x="40" y="120" width="170" height="115" fill="#c98a62"/><path d="M26 126 125 60l99 66z" fill="#3b4a5c"/><rect x="210" y="160" width="150" height="75" fill="#efe9df"/><rect x="204" y="150" width="162" height="12" fill="#3b4a5c"/><rect x="226" y="174" width="118" height="50" fill="#bcd8ef" stroke="#fff" stroke-width="4"/><rect x="70" y="150" width="40" height="34" fill="#dfeefb" stroke="#fff" stroke-width="4"/><rect x="140" y="170" width="36" height="65" fill="#14283f"/></svg>
+        <div><span class="tagline">EXTENSION</span><b>Kitchen extension, Clitheroe</b><span>6m single-storey extension with bi-fold doors · 9 weeks</span></div>
+      </div>
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#dbe8f3"/><rect y="235" width="400" height="65" fill="#8db577"/><path d="M60 140 200 50l140 90z" fill="#4a5a6c"/><g stroke="#3a4857" stroke-width="3"><line x1="95" y1="118" x2="305" y2="118"/><line x1="125" y1="98" x2="275" y2="98"/><line x1="155" y1="78" x2="245" y2="78"/></g><rect x="80" y="140" width="240" height="95" fill="#b88160"/><rect x="250" y="40" width="24" height="50" fill="#8a5a3e"/><rect x="110" y="165" width="44" height="38" fill="#dfeefb" stroke="#fff" stroke-width="4"/><rect x="246" y="165" width="44" height="38" fill="#dfeefb" stroke="#fff" stroke-width="4"/><rect x="180" y="175" width="40" height="60" fill="#14283f"/></svg>
+        <div><span class="tagline">ROOFING</span><b>Full re-roof, Burnley</b><span>New Welsh slate roof and lead flashing · 2 weeks</span></div>
+      </div>
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#f1ece4"/><rect y="210" width="400" height="90" fill="#e2d9cb"/><rect x="40" y="60" width="320" height="150" fill="#ffffff"/><rect x="60" y="150" width="280" height="60" fill="#14283f"/><rect x="60" y="140" width="280" height="12" fill="#d8c3a5"/><rect x="80" y="160" width="60" height="40" fill="#1d3756"/><rect x="170" y="160" width="60" height="40" fill="#1d3756"/><rect x="260" y="160" width="60" height="40" fill="#1d3756"/><rect x="90" y="75" width="90" height="45" fill="#14283f"/><rect x="220" y="75" width="90" height="45" fill="#14283f"/><circle cx="200" cy="40" r="10" fill="#e8a33d"/><line x1="200" y1="0" x2="200" y2="30" stroke="#333" stroke-width="2"/></svg>
+        <div><span class="tagline">KITCHEN</span><b>Kitchen refit, Accrington</b><span>Knock-through, new layout and quartz worktops · 4 weeks</span></div>
+      </div>
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#cfe2f2"/><rect y="240" width="400" height="60" fill="#8db577"/><rect x="70" y="130" width="260" height="110" fill="#c98a62"/><path d="M50 136 200 50l150 86z" fill="#3b4a5c"/><rect x="150" y="80" width="100" height="40" fill="#efe9df"/><path d="M144 82h112l-6-12H150z" fill="#2c3846"/><rect x="164" y="88" width="72" height="26" fill="#bcd8ef" stroke="#fff" stroke-width="3"/><rect x="100" y="160" width="46" height="38" fill="#dfeefb" stroke="#fff" stroke-width="4"/><rect x="254" y="160" width="46" height="38" fill="#dfeefb" stroke="#fff" stroke-width="4"/><rect x="180" y="180" width="40" height="60" fill="#14283f"/></svg>
+        <div><span class="tagline">LOFT</span><b>Dormer loft conversion, Padiham</b><span>New bedroom and ensuite · 7 weeks</span></div>
+      </div>
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e7f0f8"/><rect y="200" width="400" height="100" fill="#8db577"/><g fill="#b87a55" stroke="#9a6243" stroke-width="2"><rect x="30" y="150" width="60" height="25"/><rect x="90" y="150" width="60" height="25"/><rect x="150" y="150" width="60" height="25"/><rect x="210" y="150" width="60" height="25"/><rect x="270" y="150" width="60" height="25"/><rect x="330" y="150" width="40" height="25"/><rect x="30" y="175" width="30" height="25"/><rect x="60" y="175" width="60" height="25"/><rect x="120" y="175" width="60" height="25"/><rect x="180" y="175" width="60" height="25"/><rect x="240" y="175" width="60" height="25"/><rect x="300" y="175" width="70" height="25"/></g><rect x="24" y="140" width="352" height="12" fill="#cfc4b4"/><circle cx="70" cy="215" r="20" fill="#5f8f4d"/><circle cx="330" cy="212" r="24" fill="#5f8f4d"/></svg>
+        <div><span class="tagline">BRICKWORK</span><b>Garden wall, Whalley</b><span>Reclaimed brick wall with stone coping · 5 days</span></div>
+      </div>
+      <div class="proj">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#eef1f4"/><rect x="40" y="40" width="320" height="220" fill="#fff"/><rect x="40" y="200" width="320" height="60" fill="#dfe6ec"/><rect x="70" y="120" width="150" height="80" rx="40" fill="#fff" stroke="#b9c6d3" stroke-width="5"/><rect x="250" y="70" width="80" height="130" fill="#e3eef7" stroke="#b9c6d3" stroke-width="4"/><circle cx="290" cy="90" r="8" fill="#b9c6d3"/><g stroke="#e3e8ee" stroke-width="2"><line x1="40" y1="100" x2="240" y2="100"/><line x1="40" y1="70" x2="240" y2="70"/><line x1="100" y1="40" x2="100" y2="120"/><line x1="160" y1="40" x2="160" y2="120"/></g></svg>
+        <div><span class="tagline">BATHROOM</span><b>Bathroom renovation, Blackburn</b><span>Walk-in shower and freestanding bath · 2 weeks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple from start to finish</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Free visit &amp; quote</h3><p>We visit your home, talk through your ideas and send a clear written quote within a few days.</p></div>
+      <div class="step"><h3>Plan &amp; schedule</h3><p>We sort plans and building regs, agree a start date and keep you updated every week.</p></div>
+      <div class="step"><h3>Build &amp; hand over</h3><p>Our own team does the work, cleans up and walks you through everything before we leave.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What customers say</h2>
+      <p>Example reviews for this demo site.</p>
+    </div>
+    <div class="revs">
+      <div class="rev"><div class="s">★★★★★</div><p>"The extension was finished a week early and the team kept the site spotless. We'd use them again without thinking twice."</p><small>Sarah · Clitheroe · Extension</small></div>
+      <div class="rev"><div class="s">★★★★★</div><p>"Clear quote, no surprises on the bill. They found the cause of a leak two other roofers had missed."</p><small>David · Burnley · Roof repair</small></div>
+      <div class="rev"><div class="s">★★★★★</div><p>"Friendly, polite and very skilled. Our new kitchen is exactly what we wanted."</p><small>Priya · Accrington · Kitchen</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h2>Ask for a free quote</h2>
+      <p class="lead">Tell us a little about your project and we'll get back to you within one working day.</p>
+      <div class="info">
+        <div><i>📞</i><span><small>Phone</small><b>01632 960 418</b></span></div>
+        <div><i>✉️</i><span><small>Email</small><b>hello@hartwell-builders.example</b></span></div>
+        <div><i>📍</i><span><small>Office</small><b>East Lancashire</b></span></div>
+      </div>
+      <p style="font-weight:700;margin-bottom:10px;color:var(--navy)">Areas we cover</p>
+      <div class="areas"><span>Blackburn</span><span>Burnley</span><span>Accrington</span><span>Clitheroe</span><span>Padiham</span><span>Whalley</span><span>Darwen</span><span>Nelson</span></div>
+    </div>
+    <form id="quote">
+      <h3>Request a quote</h3>
+      <div class="row">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Type of work
+        <select name="type"><option>House extension</option><option>Roofing</option><option>Kitchen or bathroom</option><option>Loft conversion</option><option>Brickwork</option><option>Something else</option></select>
+      </label>
+      <label>About your project<textarea name="msg" placeholder="e.g. We'd like a 4m kitchen extension at the back of the house."></textarea></label>
+      <button class="btn amber" type="submit">Send request</button>
+      <div class="sent" id="sent">Thanks! This is a demo, so nothing was sent – but on a real site, your message would arrive by email.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Hartwell &amp; Sons Builders</b> · Extensions, roofing &amp; renovations</span>
+    <span>Made-up business for a demo. Not a real company.</span>
+  </div>
+</footer>
+
+<div class="callbar"><a class="btn amber" href="tel:01632960418">📞 Call now</a><a class="btn ghost" href="#contact">Free quote</a></div>
+<div class="demo">Demo site by LaunchPage Studio · <a href="../../order.html">Want one? →</a></div>
+
+<script>
+  const btn=document.querySelector('.menu'),nav=document.getElementById('nav');
+  btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded',false);}));
+  document.getElementById('quote').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';e.target.reset();});
+</script>
+</body>
+</html>
