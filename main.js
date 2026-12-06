@@ -1,6 +1,8 @@
 // LAUNCH OFFER: change this number when a spot is taken. 0 = offer off, normal prices.
 const SPOTS_LEFT=5;
 if(SPOTS_LEFT>0){document.body.classList.add('offer');document.querySelectorAll('.spots').forEach(e=>e.textContent=SPOTS_LEFT);document.querySelectorAll('.launch').forEach(e=>e.hidden=false);}
+// CHRISTMAS LINE: shown until Dec 18, 2026 (end of day), then hides itself.
+if(new Date()<new Date('2026-12-19T00:00:00+02:00'))document.querySelectorAll('.xmas').forEach(e=>e.hidden=false);
 document.getElementById('yr').textContent=new Date().getFullYear();
 // Mobile menu
 {const b=document.querySelector('.menu-btn'),m=document.querySelector('nav ul');
